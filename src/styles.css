@@ -1,1 +1,20 @@
-/* You can add global styles to this file, and also import other style files */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --violeta-principal: #582ea5; 
+}
+
+.p-button-violeta {
+  background-color: var(--violeta-principal) !important;
+  border-color: var(--violeta-principal) !important;
+  color: #fff !important;
+}
+
+.p-button-violeta:hover {
+  background-color: #5a34a3 !important;
+  border-color: #5a34a3 !important;
+}
+

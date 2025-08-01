@@ -1,0 +1,136 @@
+<p-dialog
+  [visible]="visible()"
+  [modal]="true"
+  [closable]="false"
+  [style]="{ width: '400px' }"
+>
+  <ng-template pTemplate="header">
+    <h2 class="text-lg font-bold text-gray-800">Agregar Persona</h2>
+  </ng-template>
+
+  <form [formGroup]="personaForm" class="space-y-4">
+    <div>
+      <label for="name" class="block text-sm font-medium text-gray-700 mb-1">
+        Nombre
+      </label>
+      <input
+        id="name"
+        type="text"
+        pInputText
+        placeholder="Ej: Juan Pérez"
+        formControlName="name"
+        class="w-full"
+        [ngClass]="{
+          'p-invalid':
+            personaForm.get('name')?.invalid && personaForm.get('name')?.touched
+        }"
+      />
+      <small
+        *ngIf="
+          personaForm.get('name')?.invalid && personaForm.get('name')?.touched
+        "
+        class="p-error"
+      >
+        El nombre es obligatorio (mínimo 3 caracteres).
+      </small>
+    </div>
+
+    <div>
+      <label for="city" class="block text-sm font-medium text-gray-700 mb-1">
+        Ciudad
+      </label>
+      <input
+        id="city"
+        type="text"
+        pInputText
+        placeholder="Ej: Buenos Aires"
+        formControlName="city"
+        class="w-full"
+        [ngClass]="{
+          'p-invalid':
+            personaForm.get('city')?.invalid && personaForm.get('city')?.touched
+        }"
+      />
+      <small
+        *ngIf="
+          personaForm.get('city')?.invalid && personaForm.get('city')?.touched
+        "
+        class="p-error"
+      >
+        La ciudad es obligatoria.
+      </small>
+    </div>
+
+    <div>
+      <label for="email" class="block text-sm font-medium text-gray-700 mb-1">
+        Email
+      </label>
+      <input
+        id="email"
+        type="email"
+        pInputText
+        placeholder="Ej: correo@email"
+        formControlName="email"
+        class="w-full"
+        [ngClass]="{
+          'p-invalid':
+            personaForm.get('email')?.invalid &&
+            personaForm.get('email')?.touched
+        }"
+      />
+      <small
+        *ngIf="
+          personaForm.get('email')?.invalid && personaForm.get('email')?.touched
+        "
+        class="p-error"
+      >
+        Email inválido.
+      </small>
+    </div>
+
+    <div>
+      <label for="phone" class="block text-sm font-medium text-gray-700 mb-1">
+        Teléfono
+      </label>
+      <input
+        id="phone"
+        type="text"
+        pInputText
+        placeholder="Ej: 1134567890"
+        formControlName="phone"
+        class="w-full"
+        [ngClass]="{
+          'p-invalid':
+            personaForm.get('phone')?.invalid &&
+            personaForm.get('phone')?.touched
+        }"
+      />
+      <small
+        *ngIf="
+          personaForm.get('phone')?.invalid && personaForm.get('phone')?.touched
+        "
+        class="p-error"
+      >
+        El teléfono es obligatorio (mínimo 7 dígitos).
+      </small>
+    </div>
+  </form>
+
+  <ng-template pTemplate="footer">
+    <div class="flex justify-end gap-3">
+      <button
+        pButton
+        label="Cancelar"
+        class="p-button-secondary"
+        (click)="onClose()"
+      ></button>
+      <button
+        pButton
+        label="Guardar"
+        class="p-button-violeta"
+        (click)="save()"
+        [disabled]="personaForm.invalid"
+      ></button>
+    </div>
+  </ng-template>
+</p-dialog>

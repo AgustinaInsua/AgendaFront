@@ -1,0 +1,70 @@
+<p-dialog
+  header="Agregar Empresa"
+  [visible]="visible()"
+  [modal]="true"
+  [style]="{ width: '400px' }"
+  (onHide)="closeDialog()"
+  [contentStyle]="{ overflow: 'hidden' }"
+>
+  <form [formGroup]="companyForm" (ngSubmit)="saveCompany()" class="space-y-4">
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Nombre</label>
+      <input
+        pInputText
+        formControlName="name"
+        class="w-full"
+        placeholder="Ej. Tech Solutions SA"
+      />
+      @if (companyForm.get('name')?.invalid && companyForm.get('name')?.touched)
+      {
+      <small class="text-red-500">El nombre es obligatorio.</small>
+      }
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Industria</label>
+      <input
+        pInputText
+        formControlName="industry"
+        class="w-full"
+        placeholder="Ej. Tecnología"
+      />
+      @if(companyForm.get('industry')?.invalid &&
+      companyForm.get('industry')?.touched) {
+      <small class="text-red-500">La industria es obligatoria.</small>
+      }
+    </div>
+
+    <div>
+      <label class="block text-gray-700 font-medium mb-1">Contactos</label>
+      <p-multiSelect
+        [options]="contacts"
+        optionLabel="name"
+        optionValue="id"
+        formControlName="contactPersonIds"
+        defaultLabel="Seleccionar contactos"
+        display="chip"
+        class="w-full"
+        appendTo="body"
+      ></p-multiSelect>
+    </div>
+
+    <div class="flex justify-end gap-2 pt-2">
+      <button
+        pButton
+        label="Cancelar"
+        type="button"
+        class="p-button-text text-gray-500 hover:text-gray-700"
+        (click)="closeDialog()"
+      ></button>
+
+      <button
+        pButton
+        label="Guardar"
+        icon="pi pi-check"
+        type="submit"
+        [disabled]="companyForm.invalid"
+      ></button>
+    </div>
+  </form>
+</p-dialog>

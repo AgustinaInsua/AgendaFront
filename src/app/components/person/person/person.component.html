@@ -1,0 +1,103 @@
+<p-toast></p-toast>
+
+<div class="max-w-6xl mx-auto p-6">
+  <div class="flex justify-between items-center mb-6">
+    <h1 class="text-2xl font-bold">👤 Personas</h1>
+    <button
+      pButton
+      label="Agregar persona"
+      icon="pi pi-plus"
+      class="p-button-violeta"
+      (click)="openModal()"
+    ></button>
+  </div>
+
+  <p-table
+    [value]="personas()"
+    [paginator]="true"
+    [rows]="5"
+    [rowsPerPageOptions]="[5, 10, 20]"
+    [globalFilterFields]="['name', 'city', 'email', 'phone']"
+    [showCurrentPageReport]="true"
+    currentPageReportTemplate="Mostrando {first} a {last} de {totalRecords} registros"
+    [resizableColumns]="true"
+    [reorderableColumns]="true"
+  >
+
+    <ng-template pTemplate="caption">
+      <div class="flex flex-wrap gap-3 items-center">
+        <span class="p-input-icon-left">
+          <i class="pi pi-search"></i>
+          <input
+            pInputText
+            type="text"
+            placeholder="Buscar..."
+            (input)="onSearch($event)"
+          />
+        </span>
+
+        <p-multiSelect
+          [options]="cityOptions()"
+          [ngModel]="selectedCities()"
+          (ngModelChange)="onFilterCities($event)"
+          defaultLabel="Filtrar ciudades"
+          [showToggleAll]="false"
+        ></p-multiSelect>
+      </div>
+    </ng-template>
+
+    <ng-template pTemplate="header">
+      <tr>
+        <th pSortableColumn="name">
+          Nombre <p-sortIcon field="name"></p-sortIcon>
+        </th>
+        <th pSortableColumn="city">
+          Ciudad <p-sortIcon field="city"></p-sortIcon>
+        </th>
+        <th pSortableColumn="email">
+          Email <p-sortIcon field="email"></p-sortIcon>
+        </th>
+        <th pSortableColumn="phone">
+          Teléfono <p-sortIcon field="phone"></p-sortIcon>
+        </th>
+        <th>Acciones</th>
+      </tr>
+    </ng-template>
+
+    <ng-template pTemplate="body" let-persona>
+      <tr>
+        <td>{{ persona.name }}</td>
+        <td>{{ persona.city }}</td>
+        <td>{{ persona.email }}</td>
+        <td>{{ persona.phone }}</td>
+        <td>
+          <button
+            class="flex items-center justify-center w-8 h-8 rounded-full border border-red-500 text-red-500 hover:bg-red-500 hover:text-white transition"
+            (click)="deletePersona(persona.id)"
+          >
+            <svg
+              xmlns="http://www.w3.org/2000/svg"
+              fill="none"
+              viewBox="0 0 24 24"
+              stroke="currentColor"
+              class="w-4 h-4"
+            >
+              <path
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
+              />
+            </svg>
+          </button>
+        </td>
+      </tr>
+    </ng-template>
+  </p-table>
+</div>
+
+<app-add-person-dialog
+  [visible]="isModalOpen()"
+  (close)="closeModal()"
+  (personAdded)="addPerson($event)"
+></app-add-person-dialog>

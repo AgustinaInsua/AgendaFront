@@ -1,0 +1,36 @@
+<nav class="bg-gray-900 shadow">
+  <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+    <div class="flex h-16 items-center justify-between">
+      
+      <div class="flex items-center gap-2">
+        <img
+          src="https://tailwindcss.com/plus-assets/img/logos/mark.svg?color=indigo&shade=500"
+          alt="Logo"
+          class="h-8 w-auto"
+        />
+        <span class="text-white font-semibold text-lg">Agenda</span>
+      </div>
+
+      <div class="hidden sm:flex sm:space-x-2">
+        <a
+          routerLink="/companies"
+          routerLinkActive="bg-primary-600 text-white"
+          class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-300 hover:bg-primary-700 hover:text-white transition"
+        >
+          <i class="pi pi-briefcase text-sm"></i>
+          Empresas
+        </a>
+
+        <a
+          routerLink="/persons"
+          routerLinkActive="bg-primary-600 text-white"
+          class="flex items-center gap-2 rounded-lg px-3 py-2 text-sm font-medium text-gray-300 hover:bg-primary-700 hover:text-white transition"
+        >
+          <i class="pi pi-users text-sm"></i>
+          Personas
+        </a>
+      </div>
+
+    </div>
+  </div>
+</nav>
